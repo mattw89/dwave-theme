@@ -35,7 +35,7 @@ LIGHT_BG_PLOT = "#FFFFFF"
 LIGHT_TEXT_PRIMARY = "#333333"
 LIGHT_TEXT_SECONDARY = "#666666"
 LIGHT_GRID = "#E5E5E5"
-LIGHT_AXIS_SPINE = "#CCCCCC"
+LIGHT_AXIS_LINE = "#CCCCCC"
 
 # Dark Mode Neutrals
 DARK_BG_CANVAS = "#121212"
@@ -43,7 +43,7 @@ DARK_BG_PLOT = "#121212"
 DARK_TEXT_PRIMARY = "#E0E0E0"
 DARK_TEXT_SECONDARY = "#A0A0A0"
 DARK_GRID = "#333333"
-DARK_AXIS_SPINE = "#444444"
+DARK_AXIS_LINE = "#444444"
 
 PALETTES: dict[str, dict[str, list[str]]] = {
     "qualitative": {
@@ -101,8 +101,9 @@ THEMES: dict[str, dict[str, str]] = {
         "text_primary": LIGHT_TEXT_PRIMARY,
         "text_secondary": LIGHT_TEXT_SECONDARY,
         "axis_label": LIGHT_TEXT_SECONDARY,
+        "tick_label": LIGHT_TEXT_SECONDARY,
         "grid": LIGHT_GRID,
-        "axis_line": LIGHT_AXIS_SPINE,
+        "axis_line": LIGHT_AXIS_LINE,
     },
     "dark": {
         "bg_canvas": DARK_BG_CANVAS,
@@ -110,21 +111,22 @@ THEMES: dict[str, dict[str, str]] = {
         "text_primary": DARK_TEXT_PRIMARY,
         "text_secondary": DARK_TEXT_SECONDARY,
         "axis_label": DARK_TEXT_PRIMARY,
+        "tick_label": DARK_TEXT_SECONDARY,
         "grid": DARK_GRID,
-        "axis_line": DARK_AXIS_SPINE,
+        "axis_line": DARK_AXIS_LINE,
     },
 }
 
 
-def get_palettes(category: str | None = None) -> list[tuple[str, list[str]]]:
-    """Returns ``(label, colors)`` pairs for all palettes or a specific category.
+def get_palettes(category: str | None = None) -> list[tuple[str, str, list[str]]]:
+    """Returns ``(category, variant, colors)`` tuples for all palettes or a specific category.
 
     Args:
         category: The specific palette category to retrieve (e.g., ``'qualitative'``).
             If ``None``, retrieves all available categories.
 
     Returns:
-        list[tuple[str, list[str]]]: ``("<category> : <variant>", colors)`` pairs.
+        list[tuple[str, str, list[str]]]: ``(category, variant, colors)`` tuples.
 
     Raises:
         ValueError: If ``category`` does not exist in ``PALETTES`` or no palettes are found.
@@ -133,16 +135,16 @@ def get_palettes(category: str | None = None) -> list[tuple[str, list[str]]]:
         if category not in PALETTES:
             raise ValueError(
                 f"Palette category '{category}' not found. "
-                f"Available: {sorted(PALETTES.keys())}"
+                f"Available: {sorted(PALETTES)}"
             )
         target_cats = [category]
     else:
-        target_cats = sorted(PALETTES.keys())
+        target_cats = sorted(PALETTES)
 
-    palettes: list[tuple[str, list[str]]] = []
+    palettes: list[tuple[str, str, list[str]]] = []
     for cat in target_cats:
         for variant_name, colors in PALETTES[cat].items():
-            palettes.append((f"{cat} : {variant_name}", colors))
+            palettes.append((cat, variant_name, colors))
 
     if not palettes:
         raise ValueError("No palettes found to display.")

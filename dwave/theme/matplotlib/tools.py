@@ -63,8 +63,8 @@ def show_palettes(category: str | None = None) -> None:
     if n_plots == 1:
         axes = [axes]
 
-    for ax, (title, colors) in zip(axes, plot_list):
-        _plot_swatches(ax, colors, title)
+    for ax, (cat, variant, colors) in zip(axes, plot_list):
+        _plot_swatches(ax, colors, f"{cat} : {variant}")
 
     plt.tight_layout()
     plt.show()

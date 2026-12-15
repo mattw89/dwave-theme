@@ -20,6 +20,7 @@ from cycler import cycler
 
 from dwave.theme.core.catalog import PRESETS
 from dwave.theme.core.colors import PALETTES, THEMES
+from dwave.theme.core.typography import FONT_SANS_SERIF
 
 STYLE_RESOURCE = resources.files(__package__) / "styles"
 
@@ -31,8 +32,8 @@ def _build_theme(theme: dict[str, str]) -> dict[str, str]:
         "axes.facecolor": theme["bg_plot"],
         "text.color": theme["text_primary"],
         "axes.labelcolor": theme["axis_label"],
-        "xtick.color": theme["text_secondary"],
-        "ytick.color": theme["text_secondary"],
+        "xtick.color": theme["tick_label"],
+        "ytick.color": theme["tick_label"],
         "grid.color": theme["grid"],
         "axes.edgecolor": theme["axis_line"],
     }
@@ -42,7 +43,7 @@ def build_catalog() -> dict[str, Any]:
     """Constructs the dictionary of all available style components and presets.
 
     This mixes static ``.mplstyle`` files with dynamic dictionaries generated from the core color
-    definitions.
+    and typography definitions.
 
     Returns:
         dict[str, Any]: A registry where keys are style names and values are either ``rcParams``
@@ -55,6 +56,9 @@ def build_catalog() -> dict[str, Any]:
             if resource.is_file() and resource.name.endswith(".mplstyle"):
                 name = resource.name.removesuffix(".mplstyle")
                 catalog[name] = _load_mplstyle_resource(resource)
+
+    if "typography" in catalog:
+        catalog["typography"]["font.sans-serif"] = list(FONT_SANS_SERIF)
 
     for name, settings in THEMES.items():
         catalog[f"theme-{name}"] = _build_theme(settings)

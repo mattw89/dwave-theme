@@ -64,7 +64,7 @@ def available_styles(catalog: Mapping[str, Any]) -> list[str]:
     Returns:
         list[str]: Sorted style names present in ``catalog``.
     """
-    return sorted(catalog.keys())
+    return sorted(catalog)
 
 
 def resolve_styles(
@@ -81,7 +81,7 @@ def resolve_styles(
         list[T]: Flat list of resolved backend style components.
 
     Raises:
-        ValueError: If a requested style name is not found in ``catalog``.
+        ValueError: If a requested style name or preset component is not found in ``catalog``.
         TypeError: If a preset references another preset instead of a component.
     """
     if not names:
@@ -97,6 +97,11 @@ def resolve_styles(
         val = catalog[name]
         if isinstance(val, list):
             for item in val:
+                if item not in catalog:
+                    raise ValueError(
+                        f"Preset '{name}' references unknown component '{item}'. "
+                        f"Available: {available_styles(catalog)}"
+                    )
                 component = catalog[item]
                 if isinstance(component, list):
                     raise TypeError(

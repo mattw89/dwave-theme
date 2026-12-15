@@ -9,6 +9,6 @@ upgrade:
   - |
     ``dwave.theme.core.colors.THEMES`` now uses backend neutral semantic keys
     (``bg_canvas``, ``bg_plot``, ``text_primary``, ``text_secondary``,
-    ``axis_label``, ``grid``, ``axis_line``) instead of Matplotlib ``rcParams``
-    keys. Matplotlib ``rcParams`` mapping is now handled in
-    ``dwave.theme.matplotlib.catalog``.
+    ``axis_label``, ``tick_label``, ``grid``, ``axis_line``) instead of
+    Matplotlib ``rcParams`` keys. Matplotlib ``rcParams`` mapping is now handled
+    in ``dwave.theme.matplotlib.catalog``.

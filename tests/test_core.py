@@ -50,6 +50,7 @@ def test_themes_structure(variant):
         "text_primary",
         "text_secondary",
         "axis_label",
+        "tick_label",
         "grid",
         "axis_line",
     ]
@@ -73,9 +74,9 @@ def test_get_palettes_all_and_filtered():
     assert len(all_palettes) == sum(len(v) for v in PALETTES.values())
 
     qual_palettes = get_palettes("qualitative")
-    assert [label for label, _ in qual_palettes] == [
-        "qualitative : light",
-        "qualitative : dark",
+    assert [(cat, variant) for cat, variant, _ in qual_palettes] == [
+        ("qualitative", "light"),
+        ("qualitative", "dark"),
     ]
 
     with pytest.raises(ValueError, match="Palette category 'unknown' not found"):
@@ -91,9 +92,10 @@ def test_resolve_styles_unpacks_presets_and_validates():
         "palette-qualitative-light": {"colors": ["#000"]},
         "default": list(PRESETS["default"]),
         "nested": ["default"],
+        "broken": ["base", "nonexistent"],
     }
 
-    assert available_styles(sample_catalog) == sorted(sample_catalog.keys())
+    assert available_styles(sample_catalog) == sorted(sample_catalog)
     assert resolve_styles(sample_catalog, ()) == [
         {"base": 1},
         {"font": "sans"},
@@ -110,3 +112,6 @@ def test_resolve_styles_unpacks_presets_and_validates():
 
     with pytest.raises(TypeError, match="cannot reference another preset"):
         resolve_styles(sample_catalog, ("nested",))
+
+    with pytest.raises(ValueError, match="references unknown component 'nonexistent'"):
+        resolve_styles(sample_catalog, ("broken",))
